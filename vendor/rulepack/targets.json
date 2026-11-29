@@ -1,0 +1,88 @@
+{
+  "targets": [
+    {
+      "id": "claude-code",
+      "displayName": "Claude Code"
+    },
+    {
+      "id": "claude-desktop",
+      "displayName": "Claude Desktop"
+    },
+    {
+      "id": "codex",
+      "displayName": "Codex CLI"
+    },
+    {
+      "id": "chatgpt",
+      "displayName": "ChatGPT (Codex app)"
+    },
+    {
+      "id": "vscode",
+      "displayName": "Visual Studio Code"
+    },
+    {
+      "id": "cursor",
+      "displayName": "Cursor"
+    },
+    {
+      "id": "windsurf",
+      "displayName": "Windsurf"
+    },
+    {
+      "id": "gemini-cli",
+      "displayName": "Gemini CLI"
+    },
+    {
+      "id": "copilot-cli",
+      "displayName": "GitHub Copilot CLI"
+    },
+    {
+      "id": "qwen-code",
+      "displayName": "Qwen Code"
+    },
+    {
+      "id": "amp",
+      "displayName": "Amp"
+    },
+    {
+      "id": "opencode",
+      "displayName": "OpenCode"
+    },
+    {
+      "id": "auggie",
+      "displayName": "Auggie (Augment Code)"
+    },
+    {
+      "id": "continue-cli",
+      "displayName": "Continue CLI"
+    },
+    {
+      "id": "crush",
+      "displayName": "Crush"
+    },
+    {
+      "id": "factory-droid",
+      "displayName": "Factory Droid"
+    },
+    {
+      "id": "cline-cli",
+      "displayName": "Cline CLI"
+    },
+    {
+      "id": "kilo-cli",
+      "displayName": "Kilo Code CLI"
+    },
+    {
+      "id": "iflow-cli",
+      "displayName": "iFlow CLI"
+    },
+    {
+      "id": "jules",
+      "displayName": "Jules CLI"
+    },
+    {
+      "id": "grok-cli",
+      "displayName": "Grok CLI"
+    }
+  ]
+}

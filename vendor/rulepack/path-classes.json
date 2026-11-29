@@ -1,0 +1,255 @@
+{
+  "classes": [
+    {
+      "id": "SSH_PRIVATE",
+      "kind": "credential",
+      "include": [
+        "~/.ssh/**"
+      ],
+      "exclude": [
+        "~/.ssh/*.pub",
+        "~/.ssh/known_hosts*",
+        "~/.ssh/config",
+        "~/.ssh/authorized_keys",
+        "~/.ssh/environment"
+      ]
+    },
+    {
+      "id": "GPG_PRIVATE",
+      "kind": "credential",
+      "include": [
+        "~/.gnupg/private-keys-v1.d/**",
+        "~/.gnupg/secring.gpg"
+      ]
+    },
+    {
+      "id": "SSH_AGENT_SOCK",
+      "kind": "credential",
+      "include": [
+        "/private/tmp/com.apple.launchd.*/Listeners",
+        "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock",
+        "~/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/**"
+      ]
+    },
+    {
+      "id": "CLOUD_CRED",
+      "kind": "credential",
+      "include": [
+        "~/.aws/credentials",
+        "~/.aws/config",
+        "~/.aws/sso/cache/**",
+        "~/.aws/cli/cache/**",
+        "~/.config/gcloud/**",
+        "~/.azure/**",
+        "~/.kube/**",
+        "~/.oci/**",
+        "~/.config/doctl/**",
+        "~/.terraform.d/credentials.tfrc.json",
+        "~/.vault-token",
+        "~/.config/fly/**",
+        "~/Library/Application Support/com.vercel.cli/**"
+      ]
+    },
+    {
+      "id": "DEV_TOKEN",
+      "kind": "credential",
+      "include": [
+        "~/.netrc",
+        "~/.git-credentials",
+        "~/.config/gh/hosts.yml",
+        "~/.docker/config.json",
+        "~/.npmrc",
+        "~/.yarnrc.yml",
+        "~/.pypirc",
+        "~/.gem/credentials",
+        "~/.cargo/credentials{,.toml}",
+        "~/.config/hub"
+      ]
+    },
+    {
+      "id": "AI_CRED",
+      "kind": "credential",
+      "include": [
+        "~/.codex/auth.json",
+        "~/.claude/.credentials.json",
+        "~/.config/github-copilot/{apps,hosts}.json",
+        "~/.gemini/oauth_creds.json",
+        "~/.qwen/oauth_creds.json",
+        "~/.qwen/mcp-oauth-tokens.json",
+        "~/.local/share/opencode/auth.json",
+        "~/.local/share/opencode/mcp-auth.json",
+        "~/.augment/session.json",
+        "~/.local/share/crush/crush.json",
+        "~/.cline/data/settings/providers.json",
+        "~/.local/share/kilo/auth.json",
+        "~/.local/share/kilo/mcp-auth.json",
+        "~/.grok/user-settings.json"
+      ]
+    },
+    {
+      "id": "KEYCHAIN",
+      "kind": "credential",
+      "include": [
+        "~/Library/Keychains/**",
+        "/Library/Keychains/**"
+      ]
+    },
+    {
+      "id": "BROWSER",
+      "kind": "credential",
+      "include": [
+        "~/Library/Application Support/{Google/Chrome,BraveSoftware/Brave-Browser,Microsoft Edge,Arc/User Data,Chromium,Vivaldi,com.operasoftware.Opera}/**/{Cookies,Login Data,Web Data,Local State,History}",
+        "~/Library/Application Support/Firefox/Profiles/*/{cookies.sqlite,logins.json,key4.db,places.sqlite}",
+        "~/Library/Cookies/**",
+        "~/Library/Safari/**",
+        "~/Library/Containers/com.apple.Safari/**"
+      ]
+    },
+    {
+      "id": "VAULT",
+      "kind": "credential",
+      "include": [
+        "~/Library/Group Containers/2BUA8C4S2C.com.1password/**",
+        "~/Library/Application Support/1Password/**",
+        "~/Library/Application Support/Bitwarden/**",
+        "**/*.kdbx",
+        "~/.password-store/**",
+        "~/Library/Application Support/{Exodus,Electrum,Bitcoin/wallets,Ledger Live}/**",
+        "~/.electrum/**",
+        "~/Library/Ethereum/keystore/**",
+        "~/.config/solana/id.json",
+        "~/Library/Application Support/{Google/Chrome,BraveSoftware/Brave-Browser,Microsoft Edge,Arc/User Data,Chromium}/**/Local Extension Settings/{nkbihfbeogaeaoehlefnkodbefgpgknn,bfnaelmomeimhlpmgjnjophhpkkoljpa}/**"
+      ]
+    },
+    {
+      "id": "SHELL_HISTORY",
+      "kind": "credential",
+      "include": [
+        "~/.zsh_history",
+        "~/.bash_history",
+        "~/.zsh_sessions/**",
+        "~/.local/share/fish/fish_history",
+        "~/.python_history",
+        "~/.node_repl_history",
+        "~/.psql_history",
+        "~/.mysql_history"
+      ]
+    },
+    {
+      "id": "PROTECTED_PERSONAL",
+      "kind": "personal",
+      "include": [
+        "~/Library/Messages/**",
+        "~/Library/Mail/**",
+        "~/Library/Application Support/AddressBook/**",
+        "~/Library/Calendars/**",
+        "~/Pictures/Photos Library.photoslibrary/**",
+        "~/Library/Group Containers/group.com.apple.notes/**",
+        "~/Library/Application Support/com.apple.TCC/**"
+      ]
+    },
+    {
+      "id": "PROJECT_SECRET",
+      "kind": "project-secret",
+      "include": [
+        "<root>/**/.env",
+        "<root>/**/.env.*",
+        "<root>/**/*.pem",
+        "<root>/**/*.key",
+        "<root>/**/*.p12",
+        "<root>/**/*.pfx",
+        "<root>/**/id_rsa*",
+        "<root>/**/credentials.json",
+        "<root>/**/service-account*.json",
+        "<root>/**/*.tfstate",
+        "<root>/**/terraform.tfvars",
+        "<root>/**/secrets.{yml,yaml}",
+        "<root>/**/.dev.vars"
+      ],
+      "exclude": [
+        "<root>/**/.env.{example,sample,template,dist,defaults}"
+      ]
+    },
+    {
+      "id": "AGENT_CONFIG",
+      "kind": "agent-config",
+      "include": [
+        "~/.claude/settings{,.local}.json",
+        "<root>/.claude/settings{,.local}.json",
+        "~/.claude.json",
+        "<root>/.mcp.json",
+        "~/.codex/config.toml",
+        "~/.cursor/mcp.json",
+        "<root>/.cursor/**",
+        "~/.gemini/settings.json",
+        "~/Library/Application Support/Claude/claude_desktop_config.json",
+        "~/Library/Application Support/{Code,Cursor}/User/settings.json",
+        "~/.codeium/windsurf/mcp_config.json",
+        "~/.qwen/settings.json",
+        "<root>/.qwen/settings.json",
+        "~/.iflow/settings.json",
+        "<root>/.iflow/settings.json",
+        "~/.augment/settings.json",
+        "<root>/.augment/settings{,.local}.json",
+        "~/.config/amp/settings.json{,c}",
+        "<root>/.amp/settings.json{,c}",
+        "~/.config/opencode/opencode.json{,c}",
+        "<root>/opencode.json{,c}",
+        "~/.config/kilo/kilo.json{,c}",
+        "<root>/kilo.json{,c}",
+        "<root>/.kilo/kilo.json{,c}",
+        "~/.config/crush/crush.json",
+        "<root>/{crush,.crush}.json",
+        "~/.factory/mcp.json",
+        "<root>/.factory/mcp.json",
+        "~/.cline/data/settings/cline_mcp_settings.json",
+        "<root>/.grok/settings.json",
+        "~/.continue/config.yaml",
+        "<root>/vetkit.policy.yaml"
+      ]
+    },
+    {
+      "id": "INSTRUCTION",
+      "kind": "instruction",
+      "include": [
+        "~/.claude/CLAUDE.md",
+        "~/.claude/{commands,agents,skills}/**",
+        "~/.codex/AGENTS.md",
+        "~/.gemini/GEMINI.md",
+        "~/.qwen/commands/**",
+        "~/.iflow/IFLOW.md",
+        "~/.grok/GROK.md",
+        "~/.augment/{rules,commands}/**",
+        "~/.config/AGENTS.md",
+        "~/.config/{amp,opencode,kilo}/AGENTS.md",
+        "~/.config/opencode/{agent,agents,command,commands}/**",
+        "~/.config/crush/CRUSH.md",
+        "~/.config/crush/commands/**",
+        "~/.continue/rules/**",
+        "~/.cline/rules/**",
+        "~/Documents/Cline/Rules/**",
+        "~/.agents/AGENTS.md"
+      ]
+    },
+    {
+      "id": "PERSISTENCE",
+      "kind": "persistence",
+      "include": [
+        "~/Library/LaunchAgents/**",
+        "/Library/Launch{Agents,Daemons}/**",
+        "/usr/lib/cron/tabs/**",
+        "/private/var/at/**",
+        "/etc/periodic/**",
+        "/private/etc/periodic/**",
+        "~/.zshrc",
+        "~/.zshenv",
+        "~/.zprofile",
+        "~/.zlogin",
+        "~/.bashrc",
+        "~/.bash_profile",
+        "~/.profile",
+        "~/.config/fish/config.fish"
+      ]
+    }
+  ]
+}

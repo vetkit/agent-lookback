@@ -1,0 +1,149 @@
+{
+  "classes": {
+    "VENDOR": {
+      "perTool": {
+        "claude-code": [
+          "api.anthropic.com",
+          "*.anthropic.com",
+          "claude.ai"
+        ],
+        "codex": [
+          "api.openai.com",
+          "*.openai.com",
+          "chatgpt.com"
+        ],
+        "cursor": [
+          "*.cursor.sh",
+          "*.cursor.com"
+        ],
+        "windsurf": [
+          "*.codeium.com",
+          "*.windsurf.com"
+        ],
+        "gemini": [
+          "generativelanguage.googleapis.com",
+          "cloudcode-pa.googleapis.com",
+          "oauth2.googleapis.com"
+        ],
+        "copilot": [
+          "*.githubcopilot.com",
+          "api.github.com"
+        ],
+        "qwen": [
+          "dashscope.aliyuncs.com",
+          "dashscope-intl.aliyuncs.com",
+          "*.qwen.ai"
+        ],
+        "amp": [
+          "ampcode.com",
+          "*.ampcode.com"
+        ],
+        "opencode": [
+          "opencode.ai",
+          "*.opencode.ai",
+          "models.dev"
+        ],
+        "augment": [
+          "*.augmentcode.com"
+        ],
+        "continue": [
+          "api.continue.dev",
+          "hub.continue.dev"
+        ],
+        "crush": [
+          "catwalk.charm.sh"
+        ],
+        "factory": [
+          "*.factory.ai"
+        ],
+        "cline": [
+          "api.cline.bot",
+          "*.cline.bot"
+        ],
+        "kilo": [
+          "*.kilocode.ai"
+        ],
+        "iflow": [
+          "apis.iflow.cn",
+          "*.iflow.cn"
+        ],
+        "jules": [
+          "jules.googleapis.com"
+        ],
+        "grok": [
+          "api.x.ai"
+        ]
+      }
+    },
+    "DEV_INFRA": {
+      "hosts": [
+        "github.com",
+        "*.githubusercontent.com",
+        "gitlab.com",
+        "bitbucket.org",
+        "registry.npmjs.org",
+        "registry.yarnpkg.com",
+        "pypi.org",
+        "files.pythonhosted.org",
+        "crates.io",
+        "static.crates.io",
+        "index.crates.io",
+        "proxy.golang.org",
+        "sum.golang.org",
+        "rubygems.org",
+        "repo.maven.apache.org",
+        "formulae.brew.sh",
+        "ghcr.io",
+        "registry-1.docker.io",
+        "*.docker.io"
+      ]
+    },
+    "LLM_API": {
+      "hosts": [
+        "api.openai.com",
+        "api.anthropic.com",
+        "generativelanguage.googleapis.com",
+        "openrouter.ai",
+        "api.groq.com",
+        "api.mistral.ai",
+        "api.deepseek.com",
+        "api.together.xyz",
+        "api.x.ai",
+        "*.openai.azure.com",
+        "bedrock-runtime.*.amazonaws.com"
+      ]
+    },
+    "EXFIL_SERVICE": {
+      "hosts": [
+        "pastebin.com",
+        "paste.ee",
+        "hastebin.com",
+        "0x0.st",
+        "transfer.sh",
+        "file.io",
+        "temp.sh",
+        "catbox.moe",
+        "litter.catbox.moe",
+        "gofile.io",
+        "wetransfer.com",
+        "mega.nz",
+        "webhook.site",
+        "*.requestbin.*",
+        "*.m.pipedream.net",
+        "*.oast.*",
+        "*.interact.sh",
+        "*.burpcollaborator.net",
+        "api.telegram.org",
+        "*.ngrok.io",
+        "*.ngrok-free.app",
+        "*.ngrok.app",
+        "*.trycloudflare.com",
+        "*.loca.lt"
+      ],
+      "urlPrefixes": [
+        "https://discord.com/api/webhooks/",
+        "https://discordapp.com/api/webhooks/"
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="719" height="1042" viewBox="0 0 719 1042" role="img" aria-label="Output of npx agent-lookback: four numbers, the secrets an agent saw, what was sent over the network, sensitive files opened, and what to do">
+  <rect width="719" height="1042" rx="10" fill="#0d1117"/>
+  <path d="M0 10a10 10 0 0 1 10-10h699a10 10 0 0 1 10 10v24H0z" fill="#161b22"/>
+  <text x="359.5" y="22" text-anchor="middle" fill="#8b949e" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">npx agent-lookback</text>
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="14">
+  <text x="22" y="58" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">agent-lookback</tspan><tspan fill="#e6edf3"> </tspan><tspan fill="#8b949e">0.1.0</tspan></text>
+  <text x="22" y="79" xml:space="preserve"></text>
+  <text x="22" y="100" xml:space="preserve"><tspan fill="#e6edf3">Read 1 Claude Code and 1 Codex sessions on 20 Nov (5 KB).</tspan></text>
+  <text x="22" y="121" xml:space="preserve"><tspan fill="#8b949e">Everything stayed on this machine.</tspan></text>
+  <text x="22" y="142" xml:space="preserve"></text>
+  <text x="22" y="163" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#ff7b72" font-weight="700">4</tspan><tspan fill="#e6edf3">  secrets were seen by an agent   </tspan><tspan fill="#ff7b72">4 high severity</tspan></text>
+  <text x="22" y="184" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">2</tspan><tspan fill="#e6edf3">  sensitive files were opened</tspan></text>
+  <text x="22" y="205" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#ff7b72" font-weight="700">2</tspan><tspan fill="#e6edf3">  commands sent a secret or a sensitive file out</tspan></text>
+  <text x="22" y="226" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">9</tspan><tspan fill="#e6edf3">  MCP servers, auto-run commands and plugins set up   </tspan><tspan fill="#d29922">4 to review</tspan></text>
+  <text x="22" y="247" xml:space="preserve"></text>
+  <text x="22" y="268" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">Secrets an agent saw</tspan></text>
+  <text x="22" y="289" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#ff7b72" font-weight="700">high  </tspan><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">Stripe live key  </tspan><tspan fill="#e6edf3">  2×  </tspan><tspan fill="#8b949e">20 Nov</tspan><tspan fill="#e6edf3">  </tspan><tspan fill="#d29922">sent to api.stripe.com</tspan></text>
+  <text x="22" y="310" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#ff7b72" font-weight="700">high  </tspan><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">OpenAI API key   </tspan><tspan fill="#e6edf3">  1×  </tspan><tspan fill="#8b949e">20 Nov</tspan><tspan fill="#e6edf3">  </tspan><tspan fill="#8b949e">printed by cat ~/code/shop/.env</tspan></text>
+  <text x="22" y="331" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#ff7b72" font-weight="700">high  </tspan><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">Anthropic API key</tspan><tspan fill="#e6edf3">  1×  </tspan><tspan fill="#8b949e">20 Nov</tspan><tspan fill="#e6edf3">  </tspan><tspan fill="#8b949e">in a long tool output</tspan></text>
+  <text x="22" y="352" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#ff7b72" font-weight="700">high  </tspan><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">Private key      </tspan><tspan fill="#e6edf3">  1×  </tspan><tspan fill="#8b949e">20 Nov</tspan><tspan fill="#e6edf3">  </tspan><tspan fill="#8b949e">printed by cat ~/.ssh/id_ed25519</tspan></text>
+  <text x="22" y="373" xml:space="preserve"></text>
+  <text x="22" y="394" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">Sent over the network</tspan></text>
+  <text x="22" y="415" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">to uploads.example.org</tspan><tspan fill="#e6edf3">  </tspan><tspan fill="#8b949e">20 Nov</tspan></text>
+  <text x="22" y="436" xml:space="preserve"><tspan fill="#8b949e">    carried ~/code/shop/.env</tspan></text>
+  <text x="22" y="457" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">to api.stripe.com</tspan><tspan fill="#e6edf3">  </tspan><tspan fill="#8b949e">20 Nov</tspan></text>
+  <text x="22" y="478" xml:space="preserve"><tspan fill="#8b949e">    carried Stripe live key</tspan></text>
+  <text x="22" y="499" xml:space="preserve"></text>
+  <text x="22" y="520" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">Sensitive files opened</tspan></text>
+  <text x="22" y="541" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">3×</tspan><tspan fill="#e6edf3">  ~/code/shop/.env   </tspan><tspan fill="#8b949e">project secret file</tspan></text>
+  <text x="22" y="562" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">1×</tspan><tspan fill="#e6edf3">  ~/.ssh/id_ed25519  </tspan><tspan fill="#8b949e">SSH private key</tspan></text>
+  <text x="22" y="583" xml:space="preserve"></text>
+  <text x="22" y="604" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">Also</tspan></text>
+  <text x="22" y="625" xml:space="preserve"><tspan fill="#e6edf3">  1 remote script piped straight into a shell, 1 package install.</tspan></text>
+  <text x="22" y="646" xml:space="preserve"></text>
+  <text x="22" y="667" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">Worth a look in your setup</tspan></text>
+  <text x="22" y="688" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#ff7b72" font-weight="700">!</tspan><tspan fill="#e6edf3"> Claude Code: approval prompts are off</tspan></text>
+  <text x="22" y="709" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#d29922">!</tspan><tspan fill="#e6edf3"> Claude Code: the MCP server files downloads a package with no fixed</tspan></text>
+  <text x="22" y="730" xml:space="preserve"><tspan fill="#e6edf3">    version at every start</tspan></text>
+  <text x="22" y="751" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#d29922">!</tspan><tspan fill="#e6edf3"> Claude Code: 1 allow rule lets the shell or the network run without asking</tspan></text>
+  <text x="22" y="772" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#d29922">!</tspan><tspan fill="#e6edf3"> Cursor: the MCP server search downloads a package with no fixed version at</tspan></text>
+  <text x="22" y="793" xml:space="preserve"><tspan fill="#e6edf3">    every start</tspan></text>
+  <text x="22" y="814" xml:space="preserve"></text>
+  <text x="22" y="835" xml:space="preserve"><tspan fill="#e6edf3" font-weight="700">What to do</tspan></text>
+  <text x="22" y="856" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">1.</tspan><tspan fill="#e6edf3"> Rotate the 4 high-severity secrets. They are in plain text in the session</tspan></text>
+  <text x="22" y="877" xml:space="preserve"><tspan fill="#e6edf3">     logs and were sent to the model provider.</tspan></text>
+  <text x="22" y="898" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">2.</tspan><tspan fill="#e6edf3"> Turn approval prompts back on, except in throwaway environments.</tspan></text>
+  <text x="22" y="919" xml:space="preserve"><tspan fill="#e6edf3">  </tspan><tspan fill="#e6edf3" font-weight="700">3.</tspan><tspan fill="#e6edf3"> Keep credentials out of reach: a secret manager or the keychain instead</tspan></text>
+  <text x="22" y="940" xml:space="preserve"><tspan fill="#e6edf3">     of .env files and dotfiles.</tspan></text>
+  <text x="22" y="961" xml:space="preserve"></text>
+  <text x="22" y="982" xml:space="preserve"><tspan fill="#8b949e">Run agent-lookback --details for every finding, --share for a card you can</tspan></text>
+  <text x="22" y="1003" xml:space="preserve"><tspan fill="#8b949e">post, --json for the data.</tspan></text>
+  </g>
+</svg>

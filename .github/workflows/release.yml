@@ -1,0 +1,46 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    # Publishing needs approval in the npm environment (Settings → Environments).
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check that the tag matches package.json
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version $version" >&2
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: Smoke test
+        run: node scripts/smoke.mjs
+      # npm 12 adds staged publishing (needs Node.js 24.15+).
+      - run: npm install --global npm@12.2.2 --ignore-scripts --no-audit --no-fund
+      # Trusted publishing: no npm token is stored; npm verifies this workflow over OIDC and
+      # attaches a provenance statement that links the package to this commit. The trusted
+      # publisher may only stage: a maintainer approves the version on npmjs.com with 2FA
+      # (`npm stage approve <id>`) before it is published.
+      - run: npm stage publish . --provenance --access public --ignore-scripts

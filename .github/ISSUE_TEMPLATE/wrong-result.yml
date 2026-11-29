@@ -1,0 +1,37 @@
+name: A wrong result
+description: Something counted that is not a secret, or a secret, file or command that was missed.
+labels: [detection]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the shape, never the value. For example: "a 40-character lower-case hex token after `X-Auth-Key:`",
+        or "the command was `tool --flag VALUE file`, and `file` was reported as opened".
+        If the tool printed a secret value, stop and report it privately instead (see the link on the issue chooser).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What was wrong
+      options:
+        - Counted, but it is not a secret
+        - A secret was not counted
+        - A file was reported as opened, but was not
+        - An opened file was missed
+        - A network command was missed or wrongly reported
+        - Something in the setup list
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: The shape of it
+      description: The kind of value or command, with made-up values in place of real ones.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `npx agent-lookback --version`
+    validations:
+      required: true

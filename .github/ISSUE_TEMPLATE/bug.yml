@@ -1,0 +1,41 @@
+name: Something does not work
+description: A crash, a wrong exit code, broken output, a log format that is not read.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not paste secrets, real paths you would rather keep private, or the output of `--json` as it is.
+        `agent-lookback --share` prints counts only and is safe to paste.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what you got.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `npx agent-lookback --version`
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: System
+      description: Operating system, Node.js version (`node --version`), terminal.
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agents on the machine
+      multiple: true
+      options:
+        - Claude Code
+        - Codex
+        - Cursor
+        - Gemini CLI
+        - Other
