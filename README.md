@@ -158,8 +158,9 @@ dynamic code API; a test in this repository fails if that changes, for the comma
 rule code bundled with it.
 
 Secret values are never printed and never written anywhere. Each one is reduced to a type (`GitHub token`)
-and the first ten characters of its SHA-256 hash, so you can tell two secrets apart and recognise the same
-one across sessions.
+and a ten-character fingerprint, so you can tell two secrets of a report apart. The fingerprint is a keyed
+hash whose key exists only while the command runs: nobody holding a report can test guesses against it, and
+the same secret gets a different fingerprint in the next run.
 
 **Command lines are never shown.** A command can carry a credential in more shapes than any list of patterns
 covers, and reading a command line is guesswork: an argument can look like a path, a value can sit where a

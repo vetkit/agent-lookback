@@ -1,7 +1,7 @@
 import { matchPipeToShell, parseInstallCommands, splitShell } from '#vendor/agent-rules';
 import destinations from '#rulepack/destinations.json' with { type: 'json' };
 
-import { resolvePath } from './paths.js';
+import { resolvePath, trimSlashes } from './paths.js';
 import { urlHost } from './secrets.js';
 
 /**
@@ -583,7 +583,7 @@ function pathCandidate(raw: string): string | null {
   // Tokens arrive already split and unquoted, so a space is part of a name (`Application Support`).
   if (/[\n\r\t;|&<>()'"`$*?{}\\=,@]/.test(t)) return null;
   if (t.endsWith(':')) return null;
-  t = t.replace(/\/+$/, '') || '/';
+  t = trimSlashes(t) || '/';
   return t.includes('/') || t.startsWith('~') || t.startsWith('.') ? t : null;
 }
 

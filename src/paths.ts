@@ -77,9 +77,16 @@ const CLASSES: readonly Compiled[] = (
     : [];
 });
 
+/** `path` without slashes at its end. A loop, not a regular expression: `/+$` backtracks on runs of slashes. */
+export function trimSlashes(path: string): string {
+  let end = path.length;
+  while (end > 0 && path[end - 1] === '/') end--;
+  return end === path.length ? path : path.slice(0, end);
+}
+
 /** Absolute path → `~/…` when it lies under `home`. */
 export function toHomePath(path: string, home: string): string {
-  const h = home.replace(/\/+$/, '');
+  const h = trimSlashes(home);
   if (h === '') return path;
   if (path === h) return '~';
   return path.startsWith(`${h}/`) ? `~${path.slice(h.length)}` : path;

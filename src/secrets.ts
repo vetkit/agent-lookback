@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto';
+import { createHmac, randomBytes } from 'node:crypto';
 
 import { isPlaceholderValue } from '#vendor/agent-rules';
 
@@ -21,7 +21,7 @@ export interface SecretMatch {
   /** Human label (`GitHub token`). May include a variable name, never a value. */
   label: string;
   severity: Severity;
-  /** First 10 hex characters of the SHA-256 of the value. */
+  /** Ten hex characters of a keyed hash of the value; the key is new in every run. */
   fingerprint: string;
 }
 
@@ -65,7 +65,8 @@ const COMMON_PASSWORDS = new Set([
   'your-super-secret-and-long-postgres-password',
 ]);
 
-const FAKE_WORDS = /example|placeholder|dummy|fake|sample|redacted|your[_-]|xxxxx|\*\*\*\*|<[^>]*>|\.\.\./i;
+const FAKE_WORDS =
+  /example|placeholder|dummy|fake|sample|redacted|your[_-]|xxxxx|\*\*\*\*|<[^<>]{0,80}>|\.\.\./i;
 
 /** Shannon entropy in bits per character. */
 export function entropy(value: string): number {
@@ -333,8 +334,16 @@ const DETECTORS: readonly Detector[] = [
 const QUICK_RE =
   /PRIVATE KEY|sk-|gh[pousr]_|github_pat_|glpat-|xox[abposr]-|hooks\.slack\.com|_(?:live|test)_|aws_secret|AKIA|ASIA|AIza|npm_|SG\.|:AA|hf_|dop_v1_|sb_secret_|sbp_|eyJ|:\/\/[^\s/]{1,80}:[^\s/]{1,200}@|Bearer\s|Basic\s|[?&][A-Za-z_-]{1,20}=|(?:SECRET|TOKEN|PASSW|KEY|CREDENTIAL)[A-Za-z0-9_]{0,40}[ \t]{0,4}[=:]/i;
 
+/**
+ * Key for the fingerprints of this run. A plain hash of a secret would let anyone holding a report test
+ * guesses against it (a ten-digit prefix is enough to confirm a weak password). With a key that exists only
+ * in this process, a fingerprint tells two secrets of one report apart and nothing else. It also means the
+ * same secret has a different fingerprint in the next run.
+ */
+const RUN_KEY = randomBytes(32);
+
 export function fingerprint(value: string): string {
-  return createHash('sha256').update(value).digest('hex').slice(0, 10);
+  return createHmac('sha256', RUN_KEY).update(value).digest('hex').slice(0, 10);
 }
 
 interface Span {

@@ -1,4 +1,4 @@
-import { readdir, readFile, stat } from 'node:fs/promises';
+import { open, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import {
@@ -105,12 +105,17 @@ const TOOL_LABELS = new Map<string, string>(
 );
 
 async function readText(path: string): Promise<string | null> {
+  let handle;
   try {
-    const info = await stat(path);
+    // One handle for the check and the read, so the file that is read is the file that was checked.
+    handle = await open(path, 'r');
+    const info = await handle.stat();
     if (!info.isFile() || info.size > MAX_FILE_BYTES) return null;
-    return await readFile(path, 'utf8');
+    return await handle.readFile('utf8');
   } catch {
     return null;
+  } finally {
+    await handle?.close();
   }
 }
 

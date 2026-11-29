@@ -6,6 +6,7 @@ import {
   type PathKind,
   resolvePath,
   toHomePath,
+  trimSlashes,
 } from './paths.js';
 import {
   displayHost,
@@ -196,8 +197,9 @@ const TEST_FILE_RE =
 export function isTestLike(path: string, project: string | null = null, home = ''): boolean {
   let relative = path;
   for (const root of [project, home]) {
-    if (root && root !== '/' && relative.startsWith(`${root.replace(/\/+$/, '')}/`)) {
-      relative = relative.slice(root.replace(/\/+$/, '').length + 1);
+    const base = root ? trimSlashes(root) : '';
+    if (base !== '' && relative.startsWith(`${base}/`)) {
+      relative = relative.slice(base.length + 1);
       break;
     }
   }
