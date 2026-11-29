@@ -18,9 +18,9 @@ A report is especially welcome when the tool:
 - It has no runtime dependencies. The published package is one bundle built from this source.
 - It uses no network, child process or dynamic code API. `src/offline.spec.ts` fails the build if the
   command's source or the bundled rule code starts to.
-- Secret values are reduced inside `src/secrets.ts` to a type and ten characters of a keyed hash (HMAC-SHA-256).
-  The key is random, lives only in the running process and is never output, so a fingerprint cannot be used
-  to test guesses.
+- Secret values are replaced inside `src/secrets.ts` by a type and a random id. The id is not derived from the
+  value, so it cannot be used to test guesses; it is the same for one secret throughout a run and different in
+  the next run.
 - Command lines are never output. `src/describe.ts` shows three things from a command, each checked against
   something fixed: program names that are on a built-in list of well-known programs, file paths that match a
   sensitive path class, and hosts. Everything else in a command is dropped. This covers commands in session

@@ -157,10 +157,10 @@ Nothing leaves your machine. The package has no runtime dependencies and uses no
 dynamic code API; a test in this repository fails if that changes, for the command's own source and for the
 rule code bundled with it.
 
-Secret values are never printed and never written anywhere. Each one is reduced to a type (`GitHub token`)
-and a ten-character fingerprint, so you can tell two secrets of a report apart. The fingerprint is a keyed
-hash whose key exists only while the command runs: nobody holding a report can test guesses against it, and
-the same secret gets a different fingerprint in the next run.
+Secret values are never printed and never written anywhere. Each one is replaced by a type (`GitHub token`)
+and a random ten-character id, so you can tell two secrets of a report apart. The id is not derived from the
+value: nobody holding a report can test guesses against it, and the same secret gets a different id in the
+next run.
 
 **Command lines are never shown.** A command can carry a credential in more shapes than any list of patterns
 covers, and reading a command line is guesswork: an argument can look like a path, a value can sit where a

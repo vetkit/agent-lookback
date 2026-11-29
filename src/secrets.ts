@@ -1,4 +1,4 @@
-import { createHmac, randomBytes } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 
 import { isPlaceholderValue } from '#vendor/agent-rules';
 
@@ -6,8 +6,8 @@ import { type Severity } from './types.js';
 
 /**
  * Finds credentials in free text (tool output, commands, pasted prompts). Values never leave this module: a
- * match is reported as a kind, a severity and a short one-way fingerprint, so the same secret seen in two
- * places counts once and nothing printed can be used to recover it.
+ * match is reported as a kind, a severity and a random id, so the same secret seen in two places counts once
+ * and nothing printed can be used to recover it.
  *
  * Two jobs with different bars:
  * - `findSecrets` counts. It reports only what is very likely a credential, so the numbers mean something.
@@ -21,7 +21,7 @@ export interface SecretMatch {
   /** Human label (`GitHub token`). May include a variable name, never a value. */
   label: string;
   severity: Severity;
-  /** Ten hex characters of a keyed hash of the value; the key is new in every run. */
+  /** A random ten-character id that stands for this secret during one run. */
   fingerprint: string;
 }
 
@@ -335,15 +335,20 @@ const QUICK_RE =
   /PRIVATE KEY|sk-|gh[pousr]_|github_pat_|glpat-|xox[abposr]-|hooks\.slack\.com|_(?:live|test)_|aws_secret|AKIA|ASIA|AIza|npm_|SG\.|:AA|hf_|dop_v1_|sb_secret_|sbp_|eyJ|:\/\/[^\s/]{1,80}:[^\s/]{1,200}@|Bearer\s|Basic\s|[?&][A-Za-z_-]{1,20}=|(?:SECRET|TOKEN|PASSW|KEY|CREDENTIAL)[A-Za-z0-9_]{0,40}[ \t]{0,4}[=:]/i;
 
 /**
- * Key for the fingerprints of this run. A plain hash of a secret would let anyone holding a report test
- * guesses against it (a ten-digit prefix is enough to confirm a weak password). With a key that exists only
- * in this process, a fingerprint tells two secrets of one report apart and nothing else. It also means the
- * same secret has a different fingerprint in the next run.
+ * The id each secret of this run is known by. It is random, not derived from the value: a hash of a secret,
+ * however short or salted, is still something to test guesses against, and a random id is not. The same
+ * secret keeps its id for the whole run, so a report can tell two secrets apart and show where one was seen
+ * again. In the next run it gets another.
  */
-const RUN_KEY = randomBytes(32);
+const ids = new Map<string, string>();
 
 export function fingerprint(value: string): string {
-  return createHmac('sha256', RUN_KEY).update(value).digest('hex').slice(0, 10);
+  let id = ids.get(value);
+  if (id === undefined) {
+    id = randomBytes(5).toString('hex');
+    ids.set(value, id);
+  }
+  return id;
 }
 
 interface Span {

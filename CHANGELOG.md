@@ -12,7 +12,7 @@ First release.
 ### Added
 
 - Reads Claude Code and Codex session logs and reports the secrets that entered an agent's context (as a
-  type and a one-way fingerprint), the sensitive files agents opened, and the network commands that carried
+  type and a random id), the sensitive files agents opened, and the network commands that carried
   a secret or a sensitive file.
 - Lists what is set up for coding agents on the machine: MCP servers, commands that run on their own,
   plugins, editor extensions and permission settings, with the risky ones marked.

@@ -303,7 +303,7 @@ export function renderReport(report: Report, options: RenderOptions): string {
       if (details) {
         note(
           'What an agent reads is sent to its model provider and stays in plain text in the session log. ' +
-            'Values are never shown; the id is a fingerprint that is new in every run. A realistic sample looks like a live ' +
+            'Values are never shown; the id is random and new in every run. A realistic sample looks like a live ' +
             'key, so check where each one came from.',
         );
         for (const secret of shown) secretBlock(secret);

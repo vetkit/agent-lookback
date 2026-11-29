@@ -48,7 +48,7 @@ Options
   -h, --help        print this help
 
 Secret values are never printed or stored: each one is shown as a type and a short
-fingerprint that is new in every run.`;
+random id that is new in every run.`;
 
 const AGENTS: readonly AgentId[] = ['claude-code', 'codex'];
 
