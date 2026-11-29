@@ -10,6 +10,7 @@ No account, no configuration, no network access. It reads the session logs that 
 keep on your machine and the configuration of the coding agents installed there, and prints a short report in
 a few seconds.
 
+[![npm](https://img.shields.io/npm/v/agent-lookback.svg)](https://www.npmjs.com/package/agent-lookback)
 [![CI](https://github.com/vetkit/agent-lookback/actions/workflows/ci.yml/badge.svg)](https://github.com/vetkit/agent-lookback/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js 20.3+](https://img.shields.io/badge/node-20.3%2B-brightgreen.svg)](package.json)
