@@ -1,6 +1,6 @@
 {
   "name": "agent-lookback",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "See which secrets your AI coding agents (Claude Code, Codex) have read, where they went, and what is installed for them. Reads the session logs already on your machine. No account, no network.",
   "keywords": [
     "claude-code",

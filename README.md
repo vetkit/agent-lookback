@@ -7,8 +7,7 @@ npx agent-lookback
 ```
 
 No account, no configuration, no network access. It reads the session logs that Claude Code and Codex already
-keep on your machine and the configuration of the coding agents installed there, and prints a short report in
-a few seconds.
+keep on your machine and the configuration of the coding agents installed there, and prints a short report.
 
 [![npm](https://img.shields.io/npm/v/agent-lookback.svg)](https://www.npmjs.com/package/agent-lookback)
 [![CI](https://github.com/vetkit/agent-lookback/actions/workflows/ci.yml/badge.svg)](https://github.com/vetkit/agent-lookback/actions/workflows/ci.yml)

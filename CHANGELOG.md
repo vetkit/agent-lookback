@@ -5,6 +5,13 @@ All notable changes to `agent-lookback` are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-09
+
+### Changed
+
+- Published by the repository's release workflow with npm provenance, so the package on npm can be traced to
+  the commit it was built from (`npm audit signatures`). The command itself is unchanged.
+
 ## [0.1.0] - 2026-11-29
 
 First release.
@@ -20,5 +27,6 @@ First release.
   card with counts only.
 - No network access, no account, no runtime dependencies.
 
-[Unreleased]: https://github.com/vetkit/agent-lookback/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/vetkit/agent-lookback/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/vetkit/agent-lookback/releases/tag/v0.1.1
 [0.1.0]: https://github.com/vetkit/agent-lookback/releases/tag/v0.1.0
